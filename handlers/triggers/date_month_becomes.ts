@@ -1,6 +1,6 @@
-import hasData from '../../lib/has-data.js';
-import type { MockTriggerCardOptions } from '../../types/tests.types';
-import type { TriggerCardArgs, TriggerCardOptions, TriggerCardState } from '../../types/types';
+import hasData from "../../lib/has-data.js";
+import type { MockTriggerCardOptions } from "../../types/tests.types";
+import type { TriggerCardArgs, TriggerCardOptions, TriggerCardState } from "../../types/types";
 
 export default (options: TriggerCardOptions | MockTriggerCardOptions): boolean => {
   const { app } = options;

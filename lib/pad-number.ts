@@ -1,5 +1,5 @@
 export default (num: string | number): string => {
-  if (typeof num === 'string' && num.length === 2) {
+  if (typeof num === "string" && num.length === 2) {
     return num;
   }
 

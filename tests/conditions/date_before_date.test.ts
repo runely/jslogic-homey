@@ -1,16 +1,16 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/date_before_date.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/date_before_date.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('"dateOne" is before "dateTwo"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        dateOne: '01.09.2021',
-        dateTwo: '01.10.2021'
+        dateOne: "01.09.2021",
+        dateTwo: "01.10.2021"
       }
     };
 
@@ -19,13 +19,13 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('"dateOne" is equal to "dateTwo"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        dateOne: '01.09.2021',
-        dateTwo: '01.09.2021'
+        dateOne: "01.09.2021",
+        dateTwo: "01.09.2021"
       }
     };
 
@@ -37,8 +37,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        dateOne: '01.10.2021',
-        dateTwo: '01.09.2021'
+        dateOne: "01.10.2021",
+        dateTwo: "01.09.2021"
       }
     };
 
@@ -50,7 +50,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        dateTwo: '01.09.2021'
+        dateTwo: "01.09.2021"
       }
     };
 
@@ -61,7 +61,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        dateOne: '01.09.2021'
+        dateOne: "01.09.2021"
       }
     };
 
@@ -72,8 +72,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        dateOne: '',
-        dateTwo: '01.10.2021'
+        dateOne: "",
+        dateTwo: "01.10.2021"
       }
     };
 
@@ -84,8 +84,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        dateOne: '01.09.2021',
-        dateTwo: ''
+        dateOne: "01.09.2021",
+        dateTwo: ""
       }
     };
 

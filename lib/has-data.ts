@@ -3,11 +3,11 @@ export default function hasData<T>(value: T): boolean {
     return value.length !== 0;
   }
 
-  if (typeof value === 'string') {
-    return value.trim() !== '';
+  if (typeof value === "string") {
+    return value.trim() !== "";
   }
 
-  if (['boolean', 'function', 'number'].includes(typeof value)) {
+  if (["boolean", "function", "number"].includes(typeof value)) {
     return true;
   }
 

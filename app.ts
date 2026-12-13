@@ -1,10 +1,10 @@
-import Homey from 'homey';
-import type { DateTime } from 'luxon';
-import formatDateTime from './lib/format-datetime.js';
-import getNextTimeout from './lib/get-next-timeout-ms.js';
-import luxonDateTime from './lib/luxon-datetime.js';
-import ExtendedHomeyApp from './types/ExtendedHomeyApp';
-import type { ActionCard, ConditionCard, Timeouts, TriggerCard } from './types/types';
+import Homey from "homey";
+import type { DateTime } from "luxon";
+import formatDateTime from "./lib/format-datetime.js";
+import getNextTimeout from "./lib/get-next-timeout-ms.js";
+import luxonDateTime from "./lib/luxon-datetime.js";
+import ExtendedHomeyApp from "./types/ExtendedHomeyApp";
+import type { ActionCard, ConditionCard, Timeouts, TriggerCard } from "./types/types";
 
 const timeouts: Timeouts = {
   dateMonthBecomes: null
@@ -26,14 +26,14 @@ class JSLogic extends ExtendedHomeyApp {
     }
 
     // create flow tokens
-    await this.homey.flow.createToken('formatted_date', {
-      type: 'string',
-      title: this.homey.__('flowTokens.formatted_date'),
+    await this.homey.flow.createToken("formatted_date", {
+      type: "string",
+      title: this.homey.__("flowTokens.formatted_date"),
       value: null
     });
-    await this.homey.flow.createToken('formatted_datetime', {
-      type: 'string',
-      title: this.homey.__('flowTokens.formatted_datetime'),
+    await this.homey.flow.createToken("formatted_datetime", {
+      type: "string",
+      title: this.homey.__("flowTokens.formatted_datetime"),
       value: null
     });
 
@@ -42,7 +42,7 @@ class JSLogic extends ExtendedHomeyApp {
 
     // register action runListeners
     Homey.manifest.flow.actions.forEach(({ id }) => {
-      this.log('Adding runListener for action', id);
+      this.log("Adding runListener for action", id);
       this.homey.flow.getActionCard(id).registerRunListener(async (args, _) => {
         const action = (require(`./handlers/actions/${id}.js`) as { default: ActionCard }).default;
         return await action({
@@ -55,7 +55,7 @@ class JSLogic extends ExtendedHomeyApp {
 
     // register condition runListeners
     Homey.manifest.flow.conditions.forEach(({ id }) => {
-      this.log('Adding runListener for condition', id);
+      this.log("Adding runListener for condition", id);
       this.homey.flow.getConditionCard(id).registerRunListener(async (args, _) => {
         const condition = (require(`./handlers/conditions/${id}.js`) as { default: ConditionCard }).default;
         return condition({
@@ -68,7 +68,7 @@ class JSLogic extends ExtendedHomeyApp {
 
     // register trigger runListeners
     Homey.manifest.flow.triggers.forEach(({ id }) => {
-      this.log('Adding runListener for trigger', id);
+      this.log("Adding runListener for trigger", id);
       this.homey.flow.getTriggerCard(id).registerRunListener(async (args, state) => {
         const trigger = (require(`./handlers/triggers/${id}.js`) as { default: TriggerCard }).default;
         return trigger({
@@ -79,7 +79,7 @@ class JSLogic extends ExtendedHomeyApp {
       });
     });
 
-    this.homey.on('unload', () => {
+    this.homey.on("unload", () => {
       if (timeouts.dateMonthBecomes === null) {
         return;
       }
@@ -96,9 +96,9 @@ class JSLogic extends ExtendedHomeyApp {
 
       this.log('dateMonthBecomes: Triggering "date_month_becomes" card');
       this.homey.flow
-        .getTriggerCard('date_month_becomes')
+        .getTriggerCard("date_month_becomes")
         .trigger(undefined, { date: now.day, month: now.month - 1 }) // NOTE: Need to take away 1 here since the trigger card is 0 based (leftover from MomentTimezone...)
-        .catch(error => this.logError('onInit/dateMonthBecomes: Failed when triggering triggerCard', error));
+        .catch(error => this.logError("onInit/dateMonthBecomes: Failed when triggering triggerCard", error));
 
       if (timeouts.dateMonthBecomes !== null) {
         try {

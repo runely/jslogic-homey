@@ -1,7 +1,7 @@
-import checkDateTime from '../../lib/check-date-time.js';
-import hasData from '../../lib/has-data.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import type { ConditionCardArgs, ConditionCardOptions } from '../../types/types';
+import checkDateTime from "../../lib/check-date-time.js";
+import hasData from "../../lib/has-data.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import type { ConditionCardArgs, ConditionCardOptions } from "../../types/types";
 
 export default (options: ConditionCardOptions | MockConditionCardOptions): boolean => {
   const { timezone, app } = options;
@@ -12,5 +12,5 @@ export default (options: ConditionCardOptions | MockConditionCardOptions): boole
     throw new Error("'dateOne' and/or 'dateTwo' is missing");
   }
 
-  return checkDateTime(app, dateOne, dateTwo, 'DateOne', 'DateTwo', 'date_before_date', timezone);
+  return checkDateTime(app, dateOne, dateTwo, "DateOne", "DateTwo", "date_before_date", timezone);
 };

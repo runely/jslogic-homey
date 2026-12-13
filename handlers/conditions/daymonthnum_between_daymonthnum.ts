@@ -1,10 +1,10 @@
-import type { DateTime } from 'luxon';
-import formatDateTime from '../../lib/format-datetime.js';
-import hasData from '../../lib/has-data.js';
-import luxonDateTime from '../../lib/luxon-datetime.js';
-import pad from '../../lib/pad-number.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import type { ConditionCardArgs, ConditionCardOptions } from '../../types/types';
+import type { DateTime } from "luxon";
+import formatDateTime from "../../lib/format-datetime.js";
+import hasData from "../../lib/has-data.js";
+import luxonDateTime from "../../lib/luxon-datetime.js";
+import pad from "../../lib/pad-number.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import type { ConditionCardArgs, ConditionCardOptions } from "../../types/types";
 
 const getFirstYear = (
   today: DateTime,
@@ -130,6 +130,6 @@ export default (options: ConditionCardOptions | MockConditionCardOptions): boole
     return true;
   }
 
-  app.log('daymonthnum_between_daymonthnum: Not inside!');
+  app.log("daymonthnum_between_daymonthnum: Not inside!");
   return false;
 };

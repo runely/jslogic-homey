@@ -7,7 +7,15 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "includes": ["**/*.ts", "**/*.json", "!.build", "!package*.json", "!app.json", "!.homeycompose/app.json"]
+    "includes": [
+      "**/*.ts",
+      "**/*.json",
+      "!.build",
+      "!.homeybuild",
+      "!package*.json",
+      "!app.json",
+      "!.homeycompose/app.json"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -27,7 +35,7 @@
   },
   "javascript": {
     "formatter": {
-      "quoteStyle": "single",
+      "quoteStyle": "double",
       "expand": "auto",
       "bracketSpacing": true,
       "bracketSameLine": true,

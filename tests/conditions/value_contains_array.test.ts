@@ -1,17 +1,17 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/value_contains_array.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/value_contains_array.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('"value" contains one off array items case sensitive', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: ['HELL', 'hell', 'HELLO', 'hi'].join(';'),
-        casesenitive: 'true',
-        value: 'hello'
+        array: ["HELL", "hell", "HELLO", "hi"].join(";"),
+        casesenitive: "true",
+        value: "hello"
       }
     };
 
@@ -23,9 +23,9 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: ['HELL', 'hell', 'HELLO', 'hi'].join(';'),
-        casesenitive: 'false',
-        value: 'hello'
+        array: ["HELL", "hell", "HELLO", "hi"].join(";"),
+        casesenitive: "false",
+        value: "hello"
       }
     };
 
@@ -34,14 +34,14 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('"value" does not contain one off array items case sensitive', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: ['hi', 'hei', 'yo'].join(';'),
-        casesenitive: 'true',
-        value: 'hello'
+        array: ["hi", "hei", "yo"].join(";"),
+        casesenitive: "true",
+        value: "hello"
       }
     };
 
@@ -53,9 +53,9 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: ['hi', 'hei', 'yo'].join(';'),
-        casesenitive: 'false',
-        value: 'hello'
+        array: ["hi", "hei", "yo"].join(";"),
+        casesenitive: "false",
+        value: "hello"
       }
     };
 
@@ -67,8 +67,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: ['hi', 'hei', 'yo'].join(';'),
-        casesenitive: 'false'
+        array: ["hi", "hei", "yo"].join(";"),
+        casesenitive: "false"
       }
     };
 
@@ -79,8 +79,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        casesenitive: 'false',
-        value: 'hello'
+        casesenitive: "false",
+        value: "hello"
       }
     };
 
@@ -91,9 +91,9 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: ['hi', 'hei', 'yo'].join(';'),
-        casesenitive: 'false',
-        value: ''
+        array: ["hi", "hei", "yo"].join(";"),
+        casesenitive: "false",
+        value: ""
       }
     };
 
@@ -104,9 +104,9 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: '',
-        casesenitive: 'false',
-        value: 'hello'
+        array: "",
+        casesenitive: "false",
+        value: "hello"
       }
     };
 

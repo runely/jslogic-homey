@@ -1,4 +1,4 @@
-import type { ConditionCardArgs, TriggerCardArgs, TriggerCardState } from './types';
+import type { ConditionCardArgs, TriggerCardArgs, TriggerCardState } from "./types";
 
 export interface MockConditionCardOptions {
   timezone?: string;

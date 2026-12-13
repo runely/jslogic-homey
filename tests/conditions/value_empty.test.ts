@@ -1,15 +1,15 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/value_empty.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/value_empty.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('"value" is an empty string', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        value: ''
+        value: ""
       }
     };
 
@@ -21,7 +21,7 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        value: ' '
+        value: " "
       }
     };
 
@@ -33,7 +33,7 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        value: '          '
+        value: "          "
       }
     };
 
@@ -42,12 +42,12 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('"value" is one letter', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        value: 'h'
+        value: "h"
       }
     };
 
@@ -59,7 +59,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        value: 'hello'
+        value: "hello"
       }
     };
 
@@ -68,13 +68,13 @@ describe('Return false when', () => {
   });
 });
 
-describe('Throws an error when', () => {
+describe("Throws an error when", () => {
   test('"value" is missing', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        array: ['hi', 'hei', 'yo'].join(';'),
-        casesenitive: 'false'
+        array: ["hi", "hei", "yo"].join(";"),
+        casesenitive: "false"
       }
     };
 

@@ -1,5 +1,5 @@
-import { DateTime } from 'luxon';
-import type { DateTimeOptions } from '../types/types';
+import { DateTime } from "luxon";
+import type { DateTimeOptions } from "../types/types";
 
 export default (options: DateTimeOptions): DateTime => {
   const { timezone, date } = options;

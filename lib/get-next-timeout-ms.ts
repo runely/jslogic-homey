@@ -1,6 +1,6 @@
-import type { DateTime } from 'luxon';
+import type { DateTime } from "luxon";
 
-import luxonDateTime from './luxon-datetime.js';
+import luxonDateTime from "./luxon-datetime.js";
 
 export default (timezone: string): number => {
   const now: DateTime = luxonDateTime({ timezone });

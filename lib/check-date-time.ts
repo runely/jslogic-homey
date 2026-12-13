@@ -1,12 +1,12 @@
-import type { DateTime } from 'luxon';
-import type ExtendedHomeyApp from '../types/ExtendedHomeyApp';
-import type { MockApp } from '../types/tests.types';
-import type { CheckDateTimeType } from '../types/types';
+import type { DateTime } from "luxon";
+import type ExtendedHomeyApp from "../types/ExtendedHomeyApp";
+import type { MockApp } from "../types/tests.types";
+import type { CheckDateTimeType } from "../types/types";
 
-import formatDateTime from './format-datetime.js';
-import getDate from './get-date.js';
-import getDateTime from './get-date-time.js';
-import getTime from './get-time.js';
+import formatDateTime from "./format-datetime.js";
+import getDate from "./get-date.js";
+import getDateTime from "./get-date-time.js";
+import getTime from "./get-time.js";
 
 const check = (
   app: ExtendedHomeyApp | MockApp,
@@ -37,19 +37,19 @@ export default (
   type: CheckDateTimeType,
   timezone?: string
 ): boolean => {
-  if (descOne.includes('DateTime') && descTwo.includes('DateTime')) {
+  if (descOne.includes("DateTime") && descTwo.includes("DateTime")) {
     const parsedOne: DateTime = getDateTime(itemOne, timezone);
     const parsedTwo: DateTime = getDateTime(itemTwo, timezone);
     return check(app, type, parsedOne, parsedTwo, itemOne, itemTwo);
   }
 
-  if (descOne.includes('Date') && descTwo.includes('Date')) {
+  if (descOne.includes("Date") && descTwo.includes("Date")) {
     const parsedOne: DateTime = getDate(itemOne, timezone);
     const parsedTwo: DateTime = getDate(itemTwo, timezone);
     return check(app, type, parsedOne, parsedTwo, itemOne, itemTwo);
   }
 
-  if (descOne.includes('Time') && descTwo.includes('Time')) {
+  if (descOne.includes("Time") && descTwo.includes("Time")) {
     const parsedOne: DateTime = getTime(itemOne, timezone);
     const parsedTwo: DateTime = getTime(itemTwo, timezone);
     return check(app, type, parsedOne, parsedTwo, itemOne, itemTwo);

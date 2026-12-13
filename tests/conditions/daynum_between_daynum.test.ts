@@ -1,10 +1,10 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/daynum_between_daynum.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/daynum_between_daynum.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('Day is after "dayOne" this month and before "dayTwo" this month', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
@@ -34,7 +34,7 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('Day is before "dayOne" and before "dayTwo"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,

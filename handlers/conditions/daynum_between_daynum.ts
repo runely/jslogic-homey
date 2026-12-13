@@ -1,7 +1,7 @@
-import hasData from '../../lib/has-data.js';
-import luxonDateTime from '../../lib/luxon-datetime.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import type { ConditionCardArgs, ConditionCardOptions } from '../../types/types';
+import hasData from "../../lib/has-data.js";
+import luxonDateTime from "../../lib/luxon-datetime.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import type { ConditionCardArgs, ConditionCardOptions } from "../../types/types";
 
 export default (options: ConditionCardOptions | MockConditionCardOptions): boolean => {
   const { timezone, app, day } = options;
@@ -62,6 +62,6 @@ export default (options: ConditionCardOptions | MockConditionCardOptions): boole
     return true;
   }
 
-  app.log('daynum_between_daynum: Not inside!');
+  app.log("daynum_between_daynum: Not inside!");
   return false;
 };

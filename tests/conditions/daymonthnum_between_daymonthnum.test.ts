@@ -1,20 +1,20 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/daymonthnum_between_daymonthnum.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/daymonthnum_between_daymonthnum.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('Today is after "dayMonthOne" this year and before "dayMonthTwo" next year', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
         dayOne: 28,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 3,
-        monthTwo: '0'
+        monthTwo: "0"
       },
-      date: '2021-12-29T08:30:00'
+      date: "2021-12-29T08:30:00"
     };
 
     const result = check(options);
@@ -26,11 +26,11 @@ describe('Return true when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 28,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 3,
-        monthTwo: '0'
+        monthTwo: "0"
       },
-      date: '2022-01-02T08:30:00'
+      date: "2022-01-02T08:30:00"
     };
 
     const result = check(options);
@@ -42,11 +42,11 @@ describe('Return true when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 19,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 21,
-        monthTwo: '11'
+        monthTwo: "11"
       },
-      date: '2021-12-20T08:30:00'
+      date: "2021-12-20T08:30:00"
     };
 
     const result = check(options);
@@ -58,11 +58,11 @@ describe('Return true when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 19,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 19,
-        monthTwo: '11'
+        monthTwo: "11"
       },
-      date: '2021-12-19T08:30:00'
+      date: "2021-12-19T08:30:00"
     };
 
     const result = check(options);
@@ -70,17 +70,17 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('Today is after "dayMonthOne" and "dayMonthTwo"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
         dayOne: 19,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 20,
-        monthTwo: '11'
+        monthTwo: "11"
       },
-      date: '2021-12-21T08:30:00'
+      date: "2021-12-21T08:30:00"
     };
 
     const result = check(options);
@@ -92,11 +92,11 @@ describe('Return false when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 28,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 31,
-        monthTwo: '4'
+        monthTwo: "4"
       },
-      date: '2022-06-30T08:30:00'
+      date: "2022-06-30T08:30:00"
     };
 
     const result = check(options);
@@ -107,9 +107,9 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 20,
-        monthTwo: '11'
+        monthTwo: "11"
       }
     };
 
@@ -122,7 +122,7 @@ describe('Return false when', () => {
       args: {
         dayOne: 19,
         dayTwo: 20,
-        monthTwo: '11'
+        monthTwo: "11"
       }
     };
 
@@ -134,8 +134,8 @@ describe('Return false when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 19,
-        monthOne: '11',
-        monthTwo: '11'
+        monthOne: "11",
+        monthTwo: "11"
       }
     };
 
@@ -147,7 +147,7 @@ describe('Return false when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 19,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 20
       }
     };
@@ -160,9 +160,9 @@ describe('Return false when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 19,
-        monthOne: '',
+        monthOne: "",
         dayTwo: 20,
-        monthTwo: '11'
+        monthTwo: "11"
       }
     };
 
@@ -174,9 +174,9 @@ describe('Return false when', () => {
       ...mockConditionCardOptions,
       args: {
         dayOne: 19,
-        monthOne: '11',
+        monthOne: "11",
         dayTwo: 20,
-        monthTwo: ''
+        monthTwo: ""
       }
     };
 

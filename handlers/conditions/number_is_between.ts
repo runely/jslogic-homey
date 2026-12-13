@@ -1,6 +1,6 @@
-import hasData from '../../lib/has-data.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import type { ConditionCardArgs, ConditionCardOptions } from '../../types/types';
+import hasData from "../../lib/has-data.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import type { ConditionCardArgs, ConditionCardOptions } from "../../types/types";
 
 export default (options: ConditionCardOptions | MockConditionCardOptions): boolean => {
   const { app } = options;
@@ -20,5 +20,5 @@ export default (options: ConditionCardOptions | MockConditionCardOptions): boole
     throw new Error("'value1' and/or 'value2' and/or 'value3' is missing");
   }
 
-  return includes.toLowerCase() === 'true' ? value1 >= value2 && value1 <= value3 : value1 > value2 && value1 < value3;
+  return includes.toLowerCase() === "true" ? value1 >= value2 && value1 <= value3 : value1 > value2 && value1 < value3;
 };

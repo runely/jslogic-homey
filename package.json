@@ -6,11 +6,11 @@
     "node": ">=22.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14",
-    "@tsconfig/node24": "^24.0.5",
-    "@types/homey": "npm:homey-apps-sdk-v3-types@0.3.12",
-    "@types/luxon": "^3.7.5",
-    "@types/node": "^26.6.2",
+    "@biomejs/biome": "2.6.10",
+    "@tsconfig/node24": "^24.0.6",
+    "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.11",
     "typescript": "^7.0.2"
   },
   "dependencies": {
@@ -21,7 +21,7 @@
     "build": "tsc",
     "lint": "npx @biomejs/biome check",
     "build-tests": "tsc -p tsconfig_tests.json",
-    "test": "npm run lint && npm run build-tests && env TZ=UTC node --test '.build/tests/**/*.test.js'",
+    "test": "npm run lint && npm run build && npm run build-tests && env TZ=UTC node --test '.build/tests/**/*.test.js'",
     "fix": "npx @biomejs/biome check --write",
     "homey-run": "homey app run --clean --remote",
     "homey-install": "npm run test && homey app install",

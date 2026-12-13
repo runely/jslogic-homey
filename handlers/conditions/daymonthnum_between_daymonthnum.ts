@@ -37,7 +37,7 @@ const getSecondYear = (
   secondMonth: number
 ): number => {
   const tempYear: number = today.year;
-  const year: number = tempYear < firstYear ? firstYear : tempYear;
+  const year: number = Math.max(tempYear, firstYear);
   const month: number = today.month;
   const date: number = today.day;
 

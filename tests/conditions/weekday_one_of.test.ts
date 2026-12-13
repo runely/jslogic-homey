@@ -1,13 +1,13 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/weekday_one_of.js';
-import { weekdays } from '../../locales/en.json';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/weekday_one_of.js";
+import { weekdays } from "../../locales/en.json";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
 mockConditionCardOptions.app.homey = {
   __: (setting: string): string => {
-    const name: string = setting.split('.')[1];
+    const name: string = setting.split(".")[1];
     const weekdayKeys: string[] = Object.keys(weekdays);
     const indexOfName: number = weekdayKeys.indexOf(name);
 
@@ -17,13 +17,13 @@ mockConditionCardOptions.app.homey = {
 
 const weekdayStrings = Object.values(weekdays);
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   weekdayStrings.forEach((weekday, index) => {
     test(`"Weekday" is ${weekday} (${index}) and ${weekday} is one of the selected weekdays`, () => {
       const options: MockConditionCardOptions = {
         ...mockConditionCardOptions,
         args: {
-          weekdays: weekdayStrings.join(';')
+          weekdays: weekdayStrings.join(";")
         },
         day: index
       };
@@ -37,7 +37,7 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        weekdays: ['Monday'].join(';')
+        weekdays: ["Monday"].join(";")
       },
       day: 1
     };
@@ -50,7 +50,7 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        weekdays: ['Monday', 'Tuesday'].join(';')
+        weekdays: ["Monday", "Tuesday"].join(";")
       },
       day: 2
     };
@@ -60,13 +60,13 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   weekdayStrings.forEach((weekday, index) => {
     test(`"Weekday" is ${weekday} (${index}) and ${weekday} is NOT one of the selected weekdays`, () => {
       const options: MockConditionCardOptions = {
         ...mockConditionCardOptions,
         args: {
-          weekdays: weekdayStrings.filter(w => w !== weekday).join(';')
+          weekdays: weekdayStrings.filter(w => w !== weekday).join(";")
         },
         day: index
       };
@@ -80,7 +80,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        weekdays: ['Tuesday'].join(';')
+        weekdays: ["Tuesday"].join(";")
       },
       day: 1
     };
@@ -103,7 +103,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        weekdays: ''
+        weekdays: ""
       },
       day: 1
     };

@@ -1,7 +1,7 @@
-import checkDateTime from '../../lib/check-date-time.js';
-import hasData from '../../lib/has-data.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import type { ConditionCardArgs, ConditionCardOptions } from '../../types/types';
+import checkDateTime from "../../lib/check-date-time.js";
+import hasData from "../../lib/has-data.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import type { ConditionCardArgs, ConditionCardOptions } from "../../types/types";
 
 export default (options: ConditionCardOptions | MockConditionCardOptions): boolean => {
   const { timezone, app } = options;
@@ -21,9 +21,9 @@ export default (options: ConditionCardOptions | MockConditionCardOptions): boole
     app,
     dateTimeOne,
     dateTimeTwo,
-    'DateTimeOne',
-    'DateTimeTwo',
-    'datetime_before_datetime',
+    "DateTimeOne",
+    "DateTimeTwo",
+    "datetime_before_datetime",
     timezone
   );
 };

@@ -1,16 +1,16 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/monthnum_between_monthnum.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/monthnum_between_monthnum.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('Month is after "monthOne" this month and before "monthTwo" this month', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '4',
-        monthTwo: '6'
+        monthOne: "4",
+        monthTwo: "6"
       },
       month: 5
     };
@@ -23,8 +23,8 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '10',
-        monthTwo: '3'
+        monthOne: "10",
+        monthTwo: "3"
       },
       month: 11
     };
@@ -37,8 +37,8 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '10',
-        monthTwo: '3'
+        monthOne: "10",
+        monthTwo: "3"
       },
       month: 1
     };
@@ -51,8 +51,8 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '10',
-        monthTwo: '10'
+        monthOne: "10",
+        monthTwo: "10"
       },
       month: 10
     };
@@ -65,8 +65,8 @@ describe('Return true when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '7',
-        monthTwo: '6'
+        monthOne: "7",
+        monthTwo: "6"
       },
       month: 6
     };
@@ -76,12 +76,12 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('"monthOne" is missing', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthTwo: '20'
+        monthTwo: "20"
       }
     };
 
@@ -92,7 +92,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '19'
+        monthOne: "19"
       }
     };
 
@@ -103,8 +103,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '',
-        monthTwo: '20'
+        monthOne: "",
+        monthTwo: "20"
       }
     };
 
@@ -115,8 +115,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '19',
-        monthTwo: ''
+        monthOne: "19",
+        monthTwo: ""
       }
     };
 
@@ -124,13 +124,13 @@ describe('Return false when', () => {
   });
 });
 
-describe('Throw an error when', () => {
+describe("Throw an error when", () => {
   test('monthOne is more than actual months"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '19',
-        monthTwo: '10'
+        monthOne: "19",
+        monthTwo: "10"
       },
       month: 10
     };
@@ -142,8 +142,8 @@ describe('Throw an error when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        monthOne: '10',
-        monthTwo: '19'
+        monthOne: "10",
+        monthTwo: "19"
       },
       month: 10
     };

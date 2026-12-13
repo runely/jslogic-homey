@@ -1,16 +1,16 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/time_before_time.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/time_before_time.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('"timeOne" is before "timeTwo"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        timeOne: '08:30',
-        timeTwo: '09:00'
+        timeOne: "08:30",
+        timeTwo: "09:00"
       }
     };
 
@@ -19,13 +19,13 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('"timeOne" is equal to "timeTwo"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        timeOne: '08:30',
-        timeTwo: '08:30'
+        timeOne: "08:30",
+        timeTwo: "08:30"
       }
     };
 
@@ -37,8 +37,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        timeOne: '09:00',
-        timeTwo: '08:30'
+        timeOne: "09:00",
+        timeTwo: "08:30"
       }
     };
 
@@ -50,7 +50,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        timeTwo: '09:00'
+        timeTwo: "09:00"
       }
     };
 
@@ -61,7 +61,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        timeOne: '08:30'
+        timeOne: "08:30"
       }
     };
 
@@ -72,8 +72,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        timeOne: '',
-        timeTwo: '09:00'
+        timeOne: "",
+        timeTwo: "09:00"
       }
     };
 
@@ -84,8 +84,8 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        timeOne: '08:30',
-        timeTwo: ''
+        timeOne: "08:30",
+        timeTwo: ""
       }
     };
 

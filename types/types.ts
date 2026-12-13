@@ -1,5 +1,5 @@
-import type ExtendedHomeyApp from './ExtendedHomeyApp';
-import type { MockConditionCardOptions } from './tests.types';
+import type ExtendedHomeyApp from "./ExtendedHomeyApp";
+import type { MockConditionCardOptions } from "./tests.types";
 
 export type ActionCard = (options: ActionCardOptions) => Promise<boolean>;
 
@@ -16,7 +16,7 @@ export interface ActionCardOptions {
   app: ExtendedHomeyApp;
 }
 
-export type CheckDateTimeType = 'date_before_date' | 'datetime_before_datetime' | 'time_before_time';
+export type CheckDateTimeType = "date_before_date" | "datetime_before_datetime" | "time_before_time";
 
 export type ConditionCard = (options: ConditionCardOptions | MockConditionCardOptions) => Promise<boolean>;
 

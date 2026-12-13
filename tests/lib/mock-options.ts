@@ -1,7 +1,7 @@
-import type { MockConditionCardOptions, MockTriggerCardOptions } from '../../types/tests.types';
+import type { MockConditionCardOptions, MockTriggerCardOptions } from "../../types/tests.types";
 
 const mockConditionCardOptions: MockConditionCardOptions = {
-  timezone: 'Europe/Oslo',
+  timezone: "Europe/Oslo",
   app: {
     log: (...args: unknown[]) => console.log(args),
     logWarn: (...args: unknown[]) => console.warn(args),

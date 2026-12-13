@@ -1,10 +1,10 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/number_is_between.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/number_is_between.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('"Includes" and "value1" is equal to "value2" but lower than "value3"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
@@ -12,7 +12,7 @@ describe('Return true when', () => {
         value1: 1,
         value2: 1,
         value3: 2,
-        includes: 'true'
+        includes: "true"
       }
     };
 
@@ -27,7 +27,7 @@ describe('Return true when', () => {
         value1: 1,
         value2: 0,
         value3: 1,
-        includes: 'true'
+        includes: "true"
       }
     };
 
@@ -42,7 +42,7 @@ describe('Return true when', () => {
         value1: 1,
         value2: 1,
         value3: 1,
-        includes: 'true'
+        includes: "true"
       }
     };
 
@@ -57,7 +57,7 @@ describe('Return true when', () => {
         value1: 1,
         value2: 0,
         value3: 2,
-        includes: 'false'
+        includes: "false"
       }
     };
 
@@ -66,7 +66,7 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('"Includes" and "value1" is greater "value2" and greater than "value3"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
@@ -74,7 +74,7 @@ describe('Return false when', () => {
         value1: 3,
         value2: 1,
         value3: 2,
-        includes: 'true'
+        includes: "true"
       }
     };
 
@@ -89,7 +89,7 @@ describe('Return false when', () => {
         value1: 0,
         value2: 1,
         value3: 2,
-        includes: 'true'
+        includes: "true"
       }
     };
 
@@ -104,7 +104,7 @@ describe('Return false when', () => {
         value1: 3,
         value2: 1,
         value3: 2,
-        includes: 'false'
+        includes: "false"
       }
     };
 
@@ -119,7 +119,7 @@ describe('Return false when', () => {
         value1: 2,
         value2: 2,
         value3: 3,
-        includes: 'false'
+        includes: "false"
       }
     };
 
@@ -134,7 +134,7 @@ describe('Return false when', () => {
         value1: 2,
         value2: 1,
         value3: 2,
-        includes: 'false'
+        includes: "false"
       }
     };
 

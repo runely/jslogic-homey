@@ -1,7 +1,7 @@
-import type { DateTime } from 'luxon';
+import type { DateTime } from "luxon";
 
-import luxonDateTime from './luxon-datetime.js';
-import pad from './pad-number.js';
+import luxonDateTime from "./luxon-datetime.js";
+import pad from "./pad-number.js";
 
 export default (date: string, timezone?: string): DateTime => {
   const dateSplit: string[] = date.split(/[/.-]/);

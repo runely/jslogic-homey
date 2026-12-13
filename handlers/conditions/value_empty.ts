@@ -1,5 +1,5 @@
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import type { ConditionCardArgs, ConditionCardOptions } from '../../types/types';
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import type { ConditionCardArgs, ConditionCardOptions } from "../../types/types";
 
 export default (options: ConditionCardOptions | MockConditionCardOptions): boolean => {
   const { app } = options;
@@ -11,7 +11,7 @@ export default (options: ConditionCardOptions | MockConditionCardOptions): boole
   }
 
   app.log(`value_empty: Value: '${value}'`);
-  const result = value.trim() === '';
-  app.log('value_empty: Is value empty or whitespace:', result);
+  const result = value.trim() === "";
+  app.log("value_empty: Is value empty or whitespace:", result);
   return result;
 };

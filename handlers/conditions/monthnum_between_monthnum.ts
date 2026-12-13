@@ -1,7 +1,7 @@
-import hasData from '../../lib/has-data.js';
-import luxonDateTime from '../../lib/luxon-datetime.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import type { ConditionCardArgs, ConditionCardOptions } from '../../types/types';
+import hasData from "../../lib/has-data.js";
+import luxonDateTime from "../../lib/luxon-datetime.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import type { ConditionCardArgs, ConditionCardOptions } from "../../types/types";
 
 export default (options: ConditionCardOptions | MockConditionCardOptions): boolean => {
   const { timezone, app, month } = options;
@@ -57,6 +57,6 @@ export default (options: ConditionCardOptions | MockConditionCardOptions): boole
     return true;
   }
 
-  app.log('monthnum_between_monthnum: Not inside!');
+  app.log("monthnum_between_monthnum: Not inside!");
   return false;
 };

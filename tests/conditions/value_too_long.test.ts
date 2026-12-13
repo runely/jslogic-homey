@@ -1,16 +1,16 @@
-import assert from 'node:assert/strict';
-import { describe, test } from 'node:test';
-import check from '../../handlers/conditions/value_too_long.js';
-import type { MockConditionCardOptions } from '../../types/tests.types';
-import { mockConditionCardOptions } from '../lib/mock-options.js';
+import assert from "node:assert/strict";
+import { describe, test } from "node:test";
+import check from "../../handlers/conditions/value_too_long.js";
+import type { MockConditionCardOptions } from "../../types/tests.types";
+import { mockConditionCardOptions } from "../lib/mock-options.js";
 
-describe('Return true when', () => {
+describe("Return true when", () => {
   test('Length of "value" is shorter than "maxLength"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
         maxLength: 10,
-        value: 'hello'
+        value: "hello"
       }
     };
 
@@ -19,13 +19,13 @@ describe('Return true when', () => {
   });
 });
 
-describe('Return false when', () => {
+describe("Return false when", () => {
   test('Length of "value" is greater than "maxLength"', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
         maxLength: 4,
-        value: 'hello'
+        value: "hello"
       }
     };
 
@@ -38,7 +38,7 @@ describe('Return false when', () => {
       ...mockConditionCardOptions,
       args: {
         maxLength: 5,
-        value: 'hello'
+        value: "hello"
       }
     };
 
@@ -61,7 +61,7 @@ describe('Return false when', () => {
     const options: MockConditionCardOptions = {
       ...mockConditionCardOptions,
       args: {
-        value: 'hello'
+        value: "hello"
       }
     };
 

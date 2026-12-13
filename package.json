@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@tsconfig/node24": "^24.0.6",
+    "@tsconfig/node26": "^26.0.0",
     "@types/homey": "npm:homey-apps-sdk-v3-types@^1.8.4",
     "@types/luxon": "^3.7.6",
     "@types/node": "^26.6.11",

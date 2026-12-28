@@ -41,6 +41,8 @@ In the following conditions you can choose to use case sensitivity or not:
 
 ## Changelog
 
+- 3.0.3
+  - Dev dependency updates
 - 3.0.2
   - Dependency updates
 - 3.0.1
